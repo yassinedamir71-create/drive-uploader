@@ -31,7 +31,6 @@
     padding: 40px 20px 80px;
   }
 
-  /* Background grid */
   body::before {
     content: '';
     position: fixed;
@@ -52,7 +51,6 @@
     max-width: 560px;
   }
 
-  /* Header */
   .badge {
     display: inline-flex;
     align-items: center;
@@ -105,17 +103,14 @@
     line-height: 1.6;
   }
 
-  /* Card */
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 20px;
     padding: 32px;
     margin-bottom: 16px;
-    transition: border-color 0.2s;
   }
 
-  /* Step label */
   .step-label {
     display: flex;
     align-items: center;
@@ -145,7 +140,6 @@
     color: #0e1a12;
   }
 
-  /* Google Sign In Button */
   .google-btn {
     display: flex;
     align-items: center;
@@ -169,15 +163,9 @@
     background: rgba(124, 106, 247, 0.08);
   }
 
-  .google-btn:disabled {
-    opacity: 0.5;
-    cursor: default;
-  }
+  .google-btn:disabled { opacity: 0.7; cursor: default; }
 
-  .google-icon {
-    width: 20px; height: 20px;
-    flex-shrink: 0;
-  }
+  .google-icon { width: 20px; height: 20px; flex-shrink: 0; }
 
   .google-btn .btn-text { flex: 1; }
   .google-btn .status-dot {
@@ -186,10 +174,8 @@
     background: var(--muted);
     transition: background 0.3s;
   }
-
   .google-btn .status-dot.connected { background: var(--accent2); }
 
-  /* Connected state */
   .connected-info {
     display: none;
     align-items: center;
@@ -202,17 +188,15 @@
     font-size: 13px;
     color: var(--accent2);
   }
-
   .connected-info.show { display: flex; }
 
-  /* Folder input */
-  .folder-section {
-    opacity: 0.4;
-    transition: opacity 0.3s;
+  /* Steps 2 & 3 locked by default */
+  .step-locked {
+    opacity: 0.35;
     pointer-events: none;
+    transition: opacity 0.4s;
   }
-
-  .folder-section.active {
+  .step-locked.unlocked {
     opacity: 1;
     pointer-events: all;
   }
@@ -224,10 +208,7 @@
     display: block;
   }
 
-  .input-row {
-    display: flex;
-    gap: 8px;
-  }
+  .input-row { display: flex; gap: 8px; }
 
   .folder-input {
     flex: 1;
@@ -241,7 +222,6 @@
     outline: none;
     transition: border-color 0.2s;
   }
-
   .folder-input::placeholder { color: var(--muted); }
   .folder-input:focus { border-color: var(--accent); }
 
@@ -258,7 +238,6 @@
     transition: all 0.2s;
     white-space: nowrap;
   }
-
   .verify-btn:hover { border-color: var(--accent); background: rgba(124,106,247,0.08); }
 
   .folder-name-display {
@@ -273,20 +252,7 @@
     align-items: center;
     gap: 8px;
   }
-
   .folder-name-display.show { display: flex; }
-
-  /* Drop zone */
-  .upload-section {
-    opacity: 0.4;
-    transition: opacity 0.3s;
-    pointer-events: none;
-  }
-
-  .upload-section.active {
-    opacity: 1;
-    pointer-events: all;
-  }
 
   .dropzone {
     border: 1.5px dashed var(--border);
@@ -297,12 +263,10 @@
     transition: all 0.2s;
     position: relative;
   }
-
   .dropzone:hover, .dropzone.drag-over {
     border-color: var(--accent);
     background: rgba(124, 106, 247, 0.05);
   }
-
   .dropzone input[type="file"] {
     position: absolute;
     inset: 0;
@@ -327,10 +291,8 @@
     font-weight: 600;
     margin-bottom: 4px;
   }
-
   .drop-sub { font-size: 12px; color: var(--muted); }
 
-  /* File preview */
   .file-preview {
     display: none;
     align-items: center;
@@ -341,7 +303,6 @@
     border-radius: 10px;
     margin-top: 12px;
   }
-
   .file-preview.show { display: flex; }
 
   .file-icon {
@@ -361,19 +322,13 @@
   .file-size { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
   .remove-file {
-    background: none;
-    border: none;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 16px;
-    padding: 4px;
-    border-radius: 4px;
-    transition: color 0.2s;
+    background: none; border: none;
+    color: var(--muted); cursor: pointer;
+    font-size: 16px; padding: 4px;
+    border-radius: 4px; transition: color 0.2s;
   }
-
   .remove-file:hover { color: var(--danger); }
 
-  /* Upload button */
   .upload-btn {
     width: 100%;
     padding: 16px;
@@ -392,27 +347,15 @@
     justify-content: center;
     gap: 10px;
     margin-top: 16px;
-    position: relative;
-    overflow: hidden;
   }
-
-  .upload-btn:disabled {
-    opacity: 0.4;
-    cursor: default;
-  }
-
+  .upload-btn:disabled { opacity: 0.4; cursor: default; }
   .upload-btn:not(:disabled):hover {
     background: #9580ff;
     transform: translateY(-1px);
     box-shadow: 0 8px 24px rgba(124,106,247,0.35);
   }
 
-  /* Progress */
-  .progress-wrap {
-    display: none;
-    margin-top: 16px;
-  }
-
+  .progress-wrap { display: none; margin-top: 16px; }
   .progress-wrap.show { display: block; }
 
   .progress-label {
@@ -438,7 +381,6 @@
     transition: width 0.3s ease;
   }
 
-  /* Result card */
   .result-card {
     display: none;
     background: var(--surface);
@@ -447,7 +389,6 @@
     padding: 28px 32px;
     animation: slideUp 0.4s ease;
   }
-
   .result-card.show { display: block; }
 
   @keyframes slideUp {
@@ -475,7 +416,6 @@
     font-size: 18px;
     font-weight: 700;
   }
-
   .result-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
   .link-box {
@@ -500,13 +440,9 @@
     color: var(--accent);
     word-break: break-all;
     line-height: 1.6;
-    font-family: 'DM Mono', monospace;
   }
 
-  .result-actions {
-    display: flex;
-    gap: 10px;
-  }
+  .result-actions { display: flex; gap: 10px; }
 
   .action-btn {
     flex: 1;
@@ -524,11 +460,7 @@
     border: none;
   }
 
-  .copy-btn {
-    background: var(--accent);
-    color: #fff;
-  }
-
+  .copy-btn { background: var(--accent); color: #fff; }
   .copy-btn:hover { background: #9580ff; }
 
   .open-btn {
@@ -536,70 +468,36 @@
     border: 1px solid var(--border);
     color: var(--text);
   }
-
   .open-btn:hover { border-color: var(--accent); color: var(--accent); }
 
   .again-btn {
-    display: block;
-    width: 100%;
-    padding: 12px;
-    margin-top: 12px;
+    display: block; width: 100%;
+    padding: 12px; margin-top: 12px;
     background: none;
     border: 1px solid var(--border);
     border-radius: 10px;
     color: var(--muted);
     font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
-    cursor: pointer;
+    font-size: 13px; cursor: pointer;
     transition: all 0.2s;
   }
-
   .again-btn:hover { color: var(--text); border-color: var(--text); }
 
-  /* Toast */
   .toast {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
+    bottom: 30px; right: 30px;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 14px 18px;
-    font-size: 13px;
-    color: var(--text);
-    transform: translateY(80px);
-    opacity: 0;
+    font-size: 13px; color: var(--text);
+    transform: translateY(80px); opacity: 0;
     transition: all 0.3s ease;
     z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
+    max-width: 320px;
   }
-
-  .toast.show {
-    transform: translateY(0);
-    opacity: 1;
-  }
-
-  /* Setup warning */
-  .setup-notice {
-    background: rgba(124,106,247,0.08);
-    border: 1px solid rgba(124,106,247,0.2);
-    border-radius: 12px;
-    padding: 14px 16px;
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.7;
-    margin-bottom: 24px;
-  }
-
-  .setup-notice strong { color: var(--accent); }
-
-  .divider {
-    height: 1px;
-    background: var(--border);
-    margin: 16px 0;
-  }
+  .toast.show { transform: translateY(0); opacity: 1; }
 </style>
 </head>
 <body>
@@ -610,11 +508,7 @@
   <h1>Upload to<br><span>Google Drive</span></h1>
   <p class="subtitle">Connect your Google account, choose a folder,<br>drop your file — get a shareable link instantly.</p>
 
-  <div class="setup-notice">
-    ⚡ <strong>How it works:</strong> This tool uses the Google Drive API directly in your browser via OAuth. Your files go straight to your Drive — no third-party storage. You'll need to authorize access once.
-  </div>
-
-  <!-- Step 1: Google Sign In -->
+  <!-- Step 1 -->
   <div class="card" id="step1-card">
     <div class="step-label">
       <div class="step-num" id="step1-num">1</div>
@@ -628,7 +522,7 @@
         <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
         <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
       </svg>
-      <span class="btn-text" id="google-btn-text">Sign in with Google</span>
+      <span class="btn-text">Sign in with Google</span>
       <div class="status-dot" id="google-status-dot"></div>
     </button>
 
@@ -637,8 +531,8 @@
     </div>
   </div>
 
-  <!-- Step 2: Folder -->
-  <div class="card folder-section" id="step2-card">
+  <!-- Step 2 -->
+  <div class="card step-locked" id="step2-card">
     <div class="step-label">
       <div class="step-num" id="step2-num">2</div>
       Target Google Drive Folder
@@ -646,12 +540,8 @@
 
     <label class="input-label">Paste the Google Drive folder URL or ID</label>
     <div class="input-row">
-      <input
-        class="folder-input"
-        id="folder-input"
-        type="text"
-        placeholder="https://drive.google.com/drive/folders/1ABC..."
-      />
+      <input class="folder-input" id="folder-input" type="text"
+        placeholder="https://drive.google.com/drive/folders/1ABC..." />
       <button class="verify-btn" onclick="verifyFolder()">Verify →</button>
     </div>
 
@@ -661,8 +551,8 @@
     </div>
   </div>
 
-  <!-- Step 3: Upload -->
-  <div class="card upload-section" id="step3-card">
+  <!-- Step 3 -->
+  <div class="card step-locked" id="step3-card">
     <div class="step-label">
       <div class="step-num" id="step3-num">3</div>
       Upload File
@@ -726,77 +616,35 @@
   </div>
 </div>
 
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
 <script>
-  // =====================================================
-  // CONFIGURATION — Fill these in
-  // =====================================================
-  const CONFIG = {
-    // 1. Create a project at https://console.cloud.google.com
-    // 2. Enable Google Drive API
-    // 3. Create OAuth 2.0 Client ID (Web application)
-    // 4. Add your domain to "Authorized JavaScript origins"
-    // 5. Paste the Client ID below:
-    CLIENT_ID: '1081500964040-m68p8ohbnv4hnt5agic4dv6th6cbf5q6.apps.googleusercontent.com',
+  const CLIENT_ID = '1081500964040-m68p8ohbnv4hnt5agic4dv6th6cbf5q6.apps.googleusercontent.com';
+  // *** إضافة userinfo.email للحصول على البريد بعد تسجيل الدخول ***
+  const SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email';
 
-    // The OAuth scopes needed
-    SCOPES: 'https://www.googleapis.com/auth/drive.file',
-  };
-
-  // =====================================================
-  // STATE
-  // =====================================================
   let state = {
     accessToken: null,
     userEmail: null,
     folderId: null,
-    folderName: null,
     selectedFile: null,
-    uploadedLink: null,
   };
-
-  // =====================================================
-  // GOOGLE OAUTH (using Google Identity Services)
-  // =====================================================
-  function loadGIS() {
-    const script = document.createElement('script');
-    script.src = 'https://accounts.google.com/gsi/client';
-    script.onload = initGIS;
-    document.head.appendChild(script);
-  }
 
   let tokenClient;
 
-  function initGIS() {
-    if (CONFIG.CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
-      // Demo mode — show instructions
-      showDemoMode();
-      return;
-    }
-
-    tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: CONFIG.CLIENT_ID,
-      scope: CONFIG.SCOPES,
-      callback: handleTokenResponse,
-    });
-  }
-
-  function showDemoMode() {
-    const btn = document.getElementById('google-btn');
-    btn.querySelector('.btn-text').textContent = '⚙️ Setup required — see instructions below';
-
-    const notice = document.querySelector('.setup-notice');
-    notice.innerHTML = `
-      ⚙️ <strong>Setup needed to use Google Drive:</strong><br><br>
-      1. Go to <strong style="color:#7c6af7">console.cloud.google.com</strong><br>
-      2. Create a project → Enable <strong>Google Drive API</strong><br>
-      3. Create <strong>OAuth 2.0 Web Client ID</strong><br>
-      4. Add your site URL to authorized origins<br>
-      5. Replace <code style="color:#7c6af7">YOUR_GOOGLE_CLIENT_ID_HERE</code> in the HTML with your Client ID<br><br>
-      <span style="color:#4ade80">✓ Everything else is ready — just add your Client ID!</span>
-    `;
+  // تحميل مكتبة Google
+  function loadGIS() {
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.onload = () => {
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CLIENT_ID,
+        scope: SCOPES,
+        callback: handleTokenResponse,
+      });
+    };
+    script.onerror = () => showToast('❌ Failed to load Google SDK');
+    document.head.appendChild(script);
   }
 
   function handleTokenResponse(resp) {
@@ -809,54 +657,50 @@
   }
 
   function signInWithGoogle() {
-    if (CONFIG.CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
-      showToast('⚙️ Add your Google Client ID to the HTML first');
-      return;
-    }
     if (!tokenClient) {
-      showToast('Loading Google Sign-In...');
+      showToast('⏳ Still loading, try again...');
       return;
     }
-    tokenClient.requestAccessToken();
+    tokenClient.requestAccessToken({ prompt: 'consent' });
   }
 
   async function fetchUserInfo() {
+    // جلب بريد المستخدم
     try {
       const r = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
         headers: { Authorization: 'Bearer ' + state.accessToken }
       });
       const data = await r.json();
-      state.userEmail = data.email;
-      onSignedIn();
+      state.userEmail = data.email || 'Connected';
     } catch (e) {
-      showToast('❌ Could not fetch user info');
+      state.userEmail = 'Connected';
     }
+    onSignedIn();
   }
 
   function onSignedIn() {
-    // Update UI
+    // تحديث زر Google
     const btn = document.getElementById('google-btn');
     btn.querySelector('.btn-text').textContent = state.userEmail;
     btn.querySelector('.status-dot').classList.add('connected');
     btn.disabled = true;
 
+    // إظهار معلومات الاتصال
     document.getElementById('connected-info').classList.add('show');
     document.getElementById('user-email').textContent = state.userEmail;
     document.getElementById('step1-num').classList.add('done');
 
-    document.getElementById('step2-card').classList.add('active');
-    showToast('✅ Google account connected!');
+    // *** تفعيل Step 2 ***
+    document.getElementById('step2-card').classList.add('unlocked');
+
+    showToast('✅ Connected! Now paste your Drive folder URL.');
   }
 
-  // =====================================================
-  // FOLDER
-  // =====================================================
+  // --- FOLDER ---
   function extractFolderId(input) {
     input = input.trim();
-    // Full URL
     const match = input.match(/folders\/([a-zA-Z0-9_-]+)/);
     if (match) return match[1];
-    // Direct ID (alphanumeric, ~33 chars)
     if (/^[a-zA-Z0-9_-]{10,}$/.test(input)) return input;
     return null;
   }
@@ -865,15 +709,10 @@
     const raw = document.getElementById('folder-input').value;
     const fid = extractFolderId(raw);
 
-    if (!fid) {
-      showToast('❌ Invalid folder URL or ID');
-      return;
-    }
+    if (!fid) { showToast('❌ Invalid folder URL or ID'); return; }
+    if (!state.accessToken) { showToast('❌ Please sign in first'); return; }
 
-    if (!state.accessToken) {
-      showToast('❌ Please sign in first');
-      return;
-    }
+    showToast('⏳ Verifying folder...');
 
     try {
       const r = await fetch(
@@ -882,40 +721,31 @@
       );
       const data = await r.json();
 
-      if (data.error) {
-        showToast('❌ Folder not found or no access');
-        return;
-      }
-
-      if (!data.mimeType.includes('folder')) {
-        showToast('❌ That is not a folder');
-        return;
-      }
+      if (data.error) { showToast('❌ Folder not found or no access'); return; }
+      if (!data.mimeType.includes('folder')) { showToast('❌ That is not a folder'); return; }
 
       state.folderId = fid;
-      state.folderName = data.name;
 
       document.getElementById('folder-name-text').textContent = data.name;
       document.getElementById('folder-name-display').classList.add('show');
       document.getElementById('step2-num').classList.add('done');
 
-      document.getElementById('step3-card').classList.add('active');
+      // *** تفعيل Step 3 ***
+      document.getElementById('step3-card').classList.add('unlocked');
       updateUploadBtn();
-      showToast('📁 Folder verified: ' + data.name);
+      showToast('📁 Folder: ' + data.name + ' — Now drop your file!');
 
     } catch (e) {
       showToast('❌ Error verifying folder');
     }
   }
 
-  // =====================================================
-  // FILE
-  // =====================================================
+  // --- FILE ---
   const FILE_ICONS = {
-    pdf: '📄', doc: '📝', docx: '📝', xls: '📊', xlsx: '📊',
-    ppt: '📊', pptx: '📊', zip: '🗜', rar: '🗜', jpg: '🖼',
-    jpeg: '🖼', png: '🖼', gif: '🖼', mp4: '🎬', mp3: '🎵',
-    txt: '📋', csv: '📊', json: '⚙️',
+    pdf:'📄', doc:'📝', docx:'📝', xls:'📊', xlsx:'📊',
+    ppt:'📊', pptx:'📊', zip:'🗜', rar:'🗜', jpg:'🖼',
+    jpeg:'🖼', png:'🖼', gif:'🖼', mp4:'🎬', mp3:'🎵',
+    txt:'📋', csv:'📊', json:'⚙️',
   };
 
   function getFileIcon(name) {
@@ -925,8 +755,8 @@
 
   function formatSize(bytes) {
     if (bytes < 1024) return bytes + ' B';
-    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
-    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+    return (bytes/1048576).toFixed(1) + ' MB';
   }
 
   function handleDragOver(e) {
@@ -934,7 +764,7 @@
     document.getElementById('dropzone').classList.add('drag-over');
   }
 
-  function handleDragLeave(e) {
+  function handleDragLeave() {
     document.getElementById('dropzone').classList.remove('drag-over');
   }
 
@@ -952,12 +782,10 @@
 
   function setFile(file) {
     state.selectedFile = file;
-
     document.getElementById('file-icon').textContent = getFileIcon(file.name);
     document.getElementById('file-name').textContent = file.name;
     document.getElementById('file-size').textContent = formatSize(file.size);
     document.getElementById('file-preview').classList.add('show');
-
     updateUploadBtn();
   }
 
@@ -969,33 +797,23 @@
   }
 
   function updateUploadBtn() {
-    const ready = state.selectedFile && state.folderId;
-    document.getElementById('upload-btn').disabled = !ready;
+    document.getElementById('upload-btn').disabled = !(state.selectedFile && state.folderId);
   }
 
-  // =====================================================
-  // UPLOAD TO GOOGLE DRIVE
-  // =====================================================
+  // --- UPLOAD ---
   async function uploadFile() {
     if (!state.selectedFile || !state.folderId || !state.accessToken) return;
 
     const btn = document.getElementById('upload-btn');
     btn.disabled = true;
-    btn.innerHTML = '<span class="spinner">⏳</span> Uploading...';
+    btn.innerHTML = '⏳ Uploading...';
 
     document.getElementById('progress-wrap').classList.add('show');
-    setProgress(0, 'Starting upload...');
+    setProgress(10, 'Preparing...');
 
     try {
-      // 1. Create file metadata
-      const metadata = {
-        name: state.selectedFile.name,
-        parents: [state.folderId],
-      };
+      const metadata = { name: state.selectedFile.name, parents: [state.folderId] };
 
-      setProgress(15, 'Preparing...');
-
-      // 2. Use multipart upload
       const form = new FormData();
       form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
       form.append('file', state.selectedFile);
@@ -1003,7 +821,7 @@
       setProgress(30, 'Uploading to Drive...');
 
       const uploadResp = await fetch(
-        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webContentLink,webViewLink',
+        'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink',
         {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + state.accessToken },
@@ -1011,17 +829,14 @@
         }
       );
 
-      setProgress(80, 'Processing...');
-
+      setProgress(75, 'Processing...');
       const uploaded = await uploadResp.json();
 
-      if (uploaded.error) {
-        throw new Error(uploaded.error.message);
-      }
+      if (uploaded.error) throw new Error(uploaded.error.message);
 
       setProgress(90, 'Setting permissions...');
 
-      // 3. Make file publicly accessible
+      // جعل الملف قابل للتنزيل للجميع
       await fetch(`https://www.googleapis.com/drive/v3/files/${uploaded.id}/permissions`, {
         method: 'POST',
         headers: {
@@ -1033,13 +848,10 @@
 
       setProgress(100, 'Done!');
 
-      // 4. Generate download link
       const downloadLink = `https://drive.google.com/uc?export=download&id=${uploaded.id}`;
       const viewLink = uploaded.webViewLink || `https://drive.google.com/file/d/${uploaded.id}/view`;
 
-      state.uploadedLink = downloadLink;
-
-      setTimeout(() => showResult(uploaded.name, downloadLink, viewLink), 400);
+      setTimeout(() => showResult(uploaded.name, downloadLink, viewLink), 500);
 
     } catch (err) {
       showToast('❌ Upload failed: ' + err.message);
@@ -1056,28 +868,21 @@
   }
 
   function showResult(name, downloadLink, viewLink) {
-    // Hide upload cards
     document.getElementById('step3-card').style.display = 'none';
-
-    // Show result
     document.getElementById('result-filename').textContent = name;
     document.getElementById('result-link').textContent = downloadLink;
-    document.getElementById('result-card').classList.add('show');
-
-    // Store view link for open button
     document.getElementById('result-card').dataset.viewLink = viewLink;
-
+    document.getElementById('result-card').classList.add('show');
     showToast('🎉 Uploaded successfully!');
   }
 
   function copyLink() {
-    const link = document.getElementById('result-link').textContent;
-    navigator.clipboard.writeText(link).then(() => showToast('📋 Link copied!'));
+    navigator.clipboard.writeText(document.getElementById('result-link').textContent)
+      .then(() => showToast('📋 Link copied!'));
   }
 
   function openLink() {
-    const viewLink = document.getElementById('result-card').dataset.viewLink;
-    window.open(viewLink, '_blank');
+    window.open(document.getElementById('result-card').dataset.viewLink, '_blank');
   }
 
   function resetAll() {
@@ -1087,27 +892,21 @@
     document.getElementById('file-preview').classList.remove('show');
     document.getElementById('file-input').value = '';
     state.selectedFile = null;
-    state.uploadedLink = null;
-
     const btn = document.getElementById('upload-btn');
     btn.disabled = true;
     btn.innerHTML = '<span>↑</span> Upload to Google Drive';
     setProgress(0, '');
   }
 
-  // =====================================================
-  // TOAST
-  // =====================================================
   let toastTimer;
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 3500);
   }
 
-  // Init
   loadGIS();
 </script>
 </body>
